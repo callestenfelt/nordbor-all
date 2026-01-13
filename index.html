@@ -137,10 +137,11 @@
       margin: 0 0 var(--gap) 0;
       border-radius: var(--card-radius);
       overflow: hidden;
-      background: rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.1);
       box-shadow: 0 8px 24px rgba(0,0,0,0.18);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
       position: relative;
+      min-height: 200px;
     }
 
     .card:hover {
@@ -154,6 +155,8 @@
       height: auto;
       cursor: zoom-in;
       transition: transform 0.3s ease;
+      min-height: 200px;
+      object-fit: cover;
     }
 
     .card:hover img {
@@ -11672,6 +11675,16 @@
       }
       scrollTimeout = window.requestAnimationFrame(updateActiveNav);
     });
+
+    // Recalculate positions when images load
+    allImages.forEach(img => {
+      img.addEventListener('load', function() {
+        updateActiveNav();
+      });
+    });
+
+    // Also update on window resize
+    window.addEventListener('resize', updateActiveNav);
 
     // Initial check
     updateActiveNav();
