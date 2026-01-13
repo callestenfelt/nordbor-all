@@ -61,6 +61,19 @@
       border-radius: 6px;
       transition: all 0.3s ease;
       border: 2px solid transparent;
+      position: relative;
+    }
+
+    .nav-menu a::after {
+      content: '';
+      position: absolute;
+      bottom: 0.4rem;
+      left: 1.2rem;
+      right: 1.2rem;
+      height: 2px;
+      background: currentColor;
+      opacity: 0;
+      transition: opacity 0.3s ease;
     }
 
     .nav-menu a:hover {
@@ -69,10 +82,8 @@
       border-color: #000;
     }
 
-    .nav-menu a.active {
-      text-decoration: underline;
-      text-decoration-thickness: 2px;
-      text-underline-offset: 3px;
+    .nav-menu a.active::after {
+      opacity: 1;
     }
 
     /* Individual century button colors */
