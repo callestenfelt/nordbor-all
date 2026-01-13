@@ -122,7 +122,7 @@
       background: var(--bg);
       color: var(--fg);
       padding: var(--page-pad);
-      scroll-margin-top: 80px;
+      scroll-margin-top: 100px;
       padding-top: 2rem;
     }
 
@@ -11688,6 +11688,27 @@
 
     // Initial check
     updateActiveNav();
+
+    // Improve navigation link scrolling to handle loading images
+    navLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        const targetSection = document.querySelector(targetId);
+
+        if (targetSection) {
+          // Scroll to the section
+          targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+          // Re-adjust scroll position after a delay to account for loading images
+          setTimeout(() => {
+            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 300);
+
+          // Update active state
+          updateActiveNav();
+        }
+      });
+    });
   </script>
 </body>
 </html>
