@@ -14,7 +14,7 @@ En interaktiv webbplats som presenterar museiobjekt från Nordbor-utställningen
 
 ## 🚀 Demo
 
-Besök [https://[ditt-användarnamn].github.io/nordbor/](https://[ditt-användarnamn].github.io/nordbor/)
+Besök [https://callestenfelt.github.io/nordbor-all/](https://callestenfelt.github.io/nordbor-all/)
 
 ## 📖 Användning
 
