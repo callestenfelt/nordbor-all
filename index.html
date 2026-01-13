@@ -141,7 +141,7 @@
       box-shadow: 0 8px 24px rgba(0,0,0,0.18);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
       position: relative;
-      min-height: 200px;
+      min-height: 300px;
     }
 
     .card:hover {
@@ -155,7 +155,7 @@
       height: auto;
       cursor: zoom-in;
       transition: transform 0.3s ease;
-      min-height: 200px;
+      min-height: 300px;
       object-fit: cover;
     }
 
@@ -11692,20 +11692,29 @@
     // Improve navigation link scrolling to handle loading images
     navLinks.forEach(link => {
       link.addEventListener('click', function(e) {
+        e.preventDefault();
         const targetId = this.getAttribute('href');
         const targetSection = document.querySelector(targetId);
 
         if (targetSection) {
-          // Scroll to the section
-          targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          // Function to scroll to correct position
+          const scrollToSection = () => {
+            const headerHeight = document.querySelector('.site-header').offsetHeight;
+            const targetPosition = targetSection.offsetTop - headerHeight - 20;
+            window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+          };
 
-          // Re-adjust scroll position after a delay to account for loading images
-          setTimeout(() => {
-            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }, 300);
+          // Initial scroll
+          scrollToSection();
+
+          // Re-adjust multiple times as images load
+          setTimeout(scrollToSection, 100);
+          setTimeout(scrollToSection, 300);
+          setTimeout(scrollToSection, 600);
+          setTimeout(scrollToSection, 1000);
 
           // Update active state
-          updateActiveNav();
+          setTimeout(updateActiveNav, 1100);
         }
       });
     });
