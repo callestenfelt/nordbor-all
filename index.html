@@ -128,6 +128,12 @@
       scroll-margin-top: 100px;
     }
 
+    .century-header {
+      display: none; /* Hidden on desktop */
+      margin: 0;
+      padding: 0;
+    }
+
     /* Masonry via CSS columns (pinterest-känsla, utan JS) */
     .masonry {
       column-gap: var(--gap);
@@ -300,6 +306,115 @@
         height: 45px;
       }
     }
+
+    /* Mobile Layout: Horizontal Scrolling */
+    @media (max-width: 480px) {
+      /* Hide main navigation */
+      .site-header {
+        display: none;
+      }
+
+      /* Show century headers */
+      .century-header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: sticky;
+        left: 0;
+        right: 0;
+        z-index: 10;
+        background: var(--bg);
+        color: var(--fg);
+        font-size: 1.6em;
+        font-weight: 700;
+        padding: 12px 16px 12px 0;
+        margin: 0 -12px 20px 0;
+        white-space: nowrap;
+        cursor: default;
+      }
+
+      .century-header a {
+        color: inherit;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        pointer-events: none;
+      }
+
+      /* Arrow hidden by default - positioned off-screen to the left */
+      .century-header svg {
+        flex-shrink: 0;
+        opacity: 0;
+        width: 0;
+        margin-left: -10px; /* Compensate for gap */
+        position: relative;
+        top: 1px; /* Align arrow slightly lower */
+        transition: opacity 0.3s ease, width 0.3s ease, margin-left 0.3s ease;
+      }
+
+      /* When century is scrolled horizontally */
+      .century.scrolled .century-header {
+        cursor: pointer;
+      }
+
+      .century.scrolled .century-header a {
+        pointer-events: auto;
+      }
+
+      .century.scrolled .century-header svg {
+        opacity: 1;
+        width: 28px; /* Arrow width */
+        margin-left: 0;
+      }
+
+      /* Hover effect: arrow moves 3px left, text stays in place */
+      .century.scrolled .century-header a:hover svg {
+        transform: translateX(-3px);
+      }
+
+      /* Transform centuries into horizontal scrollers */
+      .century {
+        padding: 60px 12px 20px 12px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: smooth;
+        scroll-padding-left: 12px;
+        scroll-margin-top: 0;
+      }
+
+      /* Transform masonry to horizontal scrolling columns */
+      .masonry {
+        column-width: 140px;
+        column-gap: 12px;
+        max-height: 500px; /* Roughly 2 cards high */
+        width: max-content;
+      }
+
+      /* Resize cards for ~2.5 visible */
+      .card {
+        width: 140px;
+        margin: 0 0 12px 0;
+        scroll-snap-align: start;
+        scroll-snap-stop: normal;
+      }
+
+      .card img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+      }
+
+      /* Adjust scroll-to-top button */
+      .scroll-top {
+        bottom: 1rem;
+        right: 1rem;
+        width: 45px;
+        height: 45px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -321,6 +436,7 @@
   <main>
 
         <section id="sekel-1500" class="century" style="--bg:#008018; --fg:#FAF5EB">
+          <h2 class="century-header"><a href="#" onclick="scrollCenturyToStart(event, 'sekel-1500')"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="22" fill="none"><path fill="currentColor" d="M0 12.583c4.88.4 8.36 3.606 8.64 9.417l3.72-.802c-.48-4.087-3.2-7.653-6.36-8.615h22V9.457H6c3.16-.962 5.88-4.568 6.36-8.615L8.64 0C8.36 5.81 4.88 9.056 0 9.457z"/></svg>1500-talet</a></h2>
           <div class="masonry">
             
               <figure class="card">
@@ -1467,6 +1583,7 @@
         </section>
         
         <section id="sekel-1600" class="century" style="--bg:#AA91FF; --fg:#370518">
+          <h2 class="century-header"><a href="#" onclick="scrollCenturyToStart(event, 'sekel-1600')"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="22" fill="none"><path fill="currentColor" d="M0 12.583c4.88.4 8.36 3.606 8.64 9.417l3.72-.802c-.48-4.087-3.2-7.653-6.36-8.615h22V9.457H6c3.16-.962 5.88-4.568 6.36-8.615L8.64 0C8.36 5.81 4.88 9.056 0 9.457z"/></svg>1600-talet</a></h2>
           <div class="masonry">
             
               <figure class="card">
@@ -2973,6 +3090,7 @@
         </section>
         
         <section id="sekel-1700" class="century" style="--bg:#98CDB2; --fg:#0202EA">
+          <h2 class="century-header"><a href="#" onclick="scrollCenturyToStart(event, 'sekel-1700')"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="22" fill="none"><path fill="currentColor" d="M0 12.583c4.88.4 8.36 3.606 8.64 9.417l3.72-.802c-.48-4.087-3.2-7.653-6.36-8.615h22V9.457H6c3.16-.962 5.88-4.568 6.36-8.615L8.64 0C8.36 5.81 4.88 9.056 0 9.457z"/></svg>1700-talet</a></h2>
           <div class="masonry">
             
               <figure class="card">
@@ -4779,6 +4897,7 @@
         </section>
         
         <section id="sekel-1800" class="century" style="--bg:#4B0A23; --fg:#FF4629">
+          <h2 class="century-header"><a href="#" onclick="scrollCenturyToStart(event, 'sekel-1800')"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="22" fill="none"><path fill="currentColor" d="M0 12.583c4.88.4 8.36 3.606 8.64 9.417l3.72-.802c-.48-4.087-3.2-7.653-6.36-8.615h22V9.457H6c3.16-.962 5.88-4.568 6.36-8.615L8.64 0C8.36 5.81 4.88 9.056 0 9.457z"/></svg>1800-talet</a></h2>
           <div class="masonry">
             
               <figure class="card">
@@ -9145,6 +9264,7 @@
         </section>
         
         <section id="sekel-1900" class="century" style="--bg:#5A6950; --fg:#FFFA00">
+          <h2 class="century-header"><a href="#" onclick="scrollCenturyToStart(event, 'sekel-1900')"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="22" fill="none"><path fill="currentColor" d="M0 12.583c4.88.4 8.36 3.606 8.64 9.417l3.72-.802c-.48-4.087-3.2-7.653-6.36-8.615h22V9.457H6c3.16-.962 5.88-4.568 6.36-8.615L8.64 0C8.36 5.81 4.88 9.056 0 9.457z"/></svg>1900-talet</a></h2>
           <div class="masonry">
             
               <figure class="card">
@@ -11287,6 +11407,7 @@
         </section>
         
         <section id="sekel-2000" class="century" style="--bg:#FFB9FF; --fg:#6F430C">
+          <h2 class="century-header"><a href="#" onclick="scrollCenturyToStart(event, 'sekel-2000')"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="22" fill="none"><path fill="currentColor" d="M0 12.583c4.88.4 8.36 3.606 8.64 9.417l3.72-.802c-.48-4.087-3.2-7.653-6.36-8.615h22V9.457H6c3.16-.962 5.88-4.568 6.36-8.615L8.64 0C8.36 5.81 4.88 9.056 0 9.457z"/></svg>2000-talet</a></h2>
           <div class="masonry">
             
               <figure class="card">
@@ -11548,6 +11669,38 @@
   <button class="scroll-top" id="scrollTop" onclick="scrollToTop()" aria-label="Scroll to top">↑</button>
 
   <script>
+    // Mobile detection
+    const isMobile = () => window.innerWidth <= 480;
+
+    // Scroll century to horizontal start (mobile only)
+    function scrollCenturyToStart(event, centuryId) {
+      event.preventDefault();
+      if (!isMobile()) return; // Only on mobile
+
+      const century = document.getElementById(centuryId);
+      if (century) {
+        century.scrollTo({
+          left: 0,
+          behavior: 'smooth'
+        });
+      }
+    }
+
+    // Detect horizontal scroll and show/hide arrow animation
+    if (isMobile()) {
+      const centuries = document.querySelectorAll('.century');
+
+      centuries.forEach(century => {
+        century.addEventListener('scroll', () => {
+          if (century.scrollLeft > 50) {
+            century.classList.add('scrolled');
+          } else {
+            century.classList.remove('scrolled');
+          }
+        });
+      });
+    }
+
     // Lightbox functionality
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
@@ -11618,6 +11771,8 @@
     const sections = document.querySelectorAll('.century');
 
     function updateActiveNav() {
+      if (isMobile()) return; // Skip on mobile (nav is hidden)
+
       const scrollPosition = window.scrollY + 100;
       let currentSection = '';
       sections.forEach(section => {
@@ -11637,7 +11792,11 @@
     }
 
     window.addEventListener('scroll', updateActiveNav);
-    window.addEventListener('resize', updateActiveNav);
+    window.addEventListener('resize', () => {
+      if (!isMobile()) {
+        updateActiveNav();
+      }
+    });
 
     // Recalculate positions when images load
     allImages.forEach(img => {
@@ -11652,6 +11811,7 @@
     // Improve navigation link scrolling
     navLinks.forEach(link => {
       link.addEventListener('click', function(e) {
+        if (isMobile()) return; // Skip on mobile
         e.preventDefault();
         const targetId = this.getAttribute('href');
         const targetSection = document.querySelector(targetId);
