@@ -15,4 +15,7 @@ desktop.ini
 *.bak
 
 # Development/scratch files
+sorted_images/
 html_dirty/
+media/
+*.webp
